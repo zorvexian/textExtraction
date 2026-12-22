@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OCR Application</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Image to Text OCR</h1>
+            <p>Extract text from images using artificial intelligence.</p>
+        </header>
+
+        <main>
+
+            <div class="upload-box" id="uploadBox">
+
+                <div class="upload-icon">📄</div>
+
+                <h2>Upload your image</h2>
+
+                <p>Drag and drop an image here or browse files.</p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/*"
+                    hidden
+                >
+
+                <button id="browseBtn">
+                    Choose Image
+                </button>
+
+                <p class="file-info">
+                    Supported formats: JPG, PNG, JPEG
+                </p>
+
+            </div>
+
+            <div id="previewContainer" class="preview-container hidden">
+
+                <h3>Image Preview</h3>
+
+                <img id="imagePreview" alt="Uploaded image">
+
+                <button id="extractBtn">
+                    Extract Text
+                </button>
+
+            </div>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Extracting text, please wait...</p>
+            </div>
+
+            <div id="resultContainer" class="result-container hidden">
+
+                <div class="result-header">
+                    <h2>Extracted Text</h2>
+
+                    <button id="copyBtn">
+                        Copy Text
+                    </button>
+                </div>
+
+                <textarea
+                    id="resultText"
+                    placeholder="Extracted text will appear here..."
+                ></textarea>
+
+                <button id="downloadBtn">
+                    Download TXT
+                </button>
+
+            </div>
+
+            <div id="errorMessage" class="error hidden"></div>
+
+        </main>
+
+        <footer>
+            <p>Powered by FastAPI and PaddleOCR</p>
+        </footer>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
